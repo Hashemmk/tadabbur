@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@500;700&display=swap">
+<style>
+/* Layout: a single reading column like a mushaf page; a sticky bar carries surah navigation, the ayah sits on a framed "page" card, study notes fold beneath it. */
+:root {
+  --bg: #f3f6f3;
+  --page: #fdfefc;
+  --ink: #1b2a24;
+  --muted: #5d6e66;
+  --line: #d8e2dc;
+  --accent: #11695a;
+  --accent-soft: #e1efea;
+  --gold: #a07a1f;
+  --gold-soft: #f6efd9;
+  --flag: #9a5b00;
+  --flag-bg: #fbf1dc;
+  --k-tafsir: #11695a; --k-lugha: #6a4fa3; --k-qiraat: #2f6fa8; --k-nuzul: #8a6a12;
+  --k-ijaz: #b0472f; --k-rabt: #3d7d3a; --k-later: #7a3e6b; --k-hadith: #0f7287; --k-ahkam: #5b5b5b; --k-kalimat: #94591a; --k-shubha: #a3364f;
+  --f-quran: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
+  --f-read: "Noto Naskh Arabic", "Geeza Pro", "Arial", serif;
+  --f-ui: "IBM Plex Sans Arabic", "Segoe UI", "Tahoma", sans-serif;
+  --f-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+  --fs: 1.06rem;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1513; --page: #161e1b; --ink: #e3ebe7; --muted: #9aaba3; --line: #2a3632;
+  --accent: #5cc3ab; --accent-soft: #1d2e29; --gold: #d8b45a; --gold-soft: #2a2516;
+  --flag: #f0b456; --flag-bg: #33270f;
+  --k-tafsir: #5cc3ab; --k-lugha: #b09ae6; --k-qiraat: #7db5e8; --k-nuzul: #d8b45a;
+  --k-ijaz: #f08b6e; --k-rabt: #8fcf87; --k-later: #d993c6; --k-hadith: #63c6d9; --k-ahkam: #b4b4b4; --k-kalimat: #e0a670; --k-shubha: #ec8aa0;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1513; --page: #161e1b; --ink: #e3ebe7; --muted: #9aaba3; --line: #2a3632;
+  --accent: #5cc3ab; --accent-soft: #1d2e29; --gold: #d8b45a; --gold-soft: #2a2516;
+  --flag: #f0b456; --flag-bg: #33270f;
+  --k-tafsir: #5cc3ab; --k-lugha: #b09ae6; --k-qiraat: #7db5e8; --k-nuzul: #d8b45a;
+  --k-ijaz: #f08b6e; --k-rabt: #8fcf87; --k-later: #d993c6; --k-hadith: #63c6d9; --k-ahkam: #b4b4b4; --k-kalimat: #e0a670; --k-shubha: #ec8aa0;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+#app { direction: rtl; max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 12px 8px; display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: flex; align-items: center; gap: 10px; }
+.icon-btn { border: 1px solid var(--line); background: var(--page); border-radius: 10px; min-width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; font-size: .95rem; }
+.icon-btn:hover { border-color: var(--accent); }
+.bar-title { flex: 1; min-width: 0; }
+.bar-title h1 { font-family: var(--f-display); font-size: 1.35rem; font-weight: 700; }
+.bar-title .sub { color: var(--muted); font-size: .82rem; }
+.tabs { display: flex; gap: 4px; background: var(--accent-soft); padding: 4px; border-radius: 12px; }
+.tabs button { flex: 1; border: 0; background: transparent; padding: 8px 6px; border-radius: 9px; font-size: .9rem; color: var(--muted); font-weight: 500; }
+.tabs button[aria-selected="true"] { background: var(--page); color: var(--accent); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip-n { flex: none; min-width: 36px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: var(--page); font-variant-numeric: tabular-nums; font-size: .85rem; position: relative; }
+.chip-n.done::after { content: ""; position: absolute; top: 4px; left: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.chip-n[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 600; }
+
+/* home */
+.home-head { padding-block: 28px 18px; display: flex; flex-direction: column; gap: 8px; }
+.home-head h1 { font-family: var(--f-quran); font-weight: 400; font-size: 2.2rem; line-height: 1.9; color: var(--accent); }
+.home-head p { color: var(--muted); max-width: 52ch; line-height: 1.8; margin: 0; font-family: var(--f-read); }
+.home-head .verse { font-family: var(--f-quran); font-size: 1.35rem; color: var(--ink); line-height: 2; }
+.list { display: grid; gap: 12px; }
+.s-card { text-align: start; border: 1px solid var(--line); background: var(--page); border-radius: var(--radius); padding: 16px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+.s-card:hover { border-color: var(--accent); }
+.s-num { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.s-name { font-family: var(--f-quran); font-size: 1.6rem; line-height: 1.4; }
+.s-meta { color: var(--muted); font-size: .82rem; }
+.s-blurb { color: var(--ink); font-size: .9rem; line-height: 1.7; margin-top: 2px; font-family: var(--f-read); }
+.s-prog { font-size: .78rem; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { margin-top: 22px; border: 1px dashed var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; font-size: .9rem; line-height: 1.8; color: var(--muted); }
+.note h2 { font-family: var(--f-display); font-size: 1.05rem; color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--kc, var(--accent)); }
+
+/* ayah page */
+.page { background: var(--page); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 18px 18px; margin-top: 8px; position: relative; }
+.page::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--gold-soft); border-radius: 10px; pointer-events: none; }
+.ayah-text { font-family: var(--f-quran); font-size: calc(var(--fs) * 1.75); line-height: 2.25; text-align: center; margin: 0; position: relative; }
+.ayah-no { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; border: 1.5px solid var(--gold); color: var(--gold); border-radius: 50%; font-family: var(--f-ui); font-size: .55em; font-weight: 600; vertical-align: middle; margin-inline: 6px; font-variant-numeric: tabular-nums; }
+.page-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; position: relative; flex-wrap: wrap; }
+.done-btn { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 12px; font-size: .85rem; color: var(--muted); }
+.done-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.nav-pair { display: flex; gap: 6px; }
+
+.block { margin-top: 16px; }
+.label { font-family: var(--f-display); font-size: .95rem; color: var(--accent); margin-bottom: 6px; letter-spacing: .01em; }
+.read { font-family: var(--f-read); font-size: var(--fs); line-height: 2; }
+.read p { margin: 0 0 .7em; max-width: 68ch; }
+.read ul, .read ol { margin: 0 0 .7em; padding-inline-start: 1.3em; }
+.read li { margin-bottom: .35em; }
+.read ul.check { list-style: none; padding-inline-start: 0; }
+.read ul.check li::before { content: ""; display: inline-block; width: .8em; height: .8em; border: 1.5px solid var(--muted); border-radius: 3px; margin-inline-end: .5em; vertical-align: -1px; }
+.read strong { font-weight: 700; }
+.q { font-family: var(--f-quran); color: var(--accent); font-size: 1.12em; }
+.ref { color: var(--muted); font-size: .8em; font-family: var(--f-ui); white-space: nowrap; }
+.flag { display: inline-block; font-family: var(--f-ui); font-size: .7rem; font-weight: 600; color: var(--flag); background: var(--flag-bg); border: 1px solid currentColor; border-radius: 6px; padding: 0 6px; line-height: 1.6; vertical-align: 2px; }
+.tbl { overflow-x: auto; margin: .3em 0 .9em; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: .92em; line-height: 1.7; }
+.tbl th, .tbl td { border: 1px solid var(--line); padding: 8px 10px; text-align: start; vertical-align: top; }
+.tbl th { background: var(--accent-soft); font-family: var(--f-ui); font-weight: 600; font-size: .9em; }
+
+.simple { background: var(--accent-soft); border-radius: var(--radius); padding: 16px 16px 6px; }
+.filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.filters button { flex: none; border: 1px solid var(--line); background: var(--page); border-radius: 999px; padding: 5px 12px; font-size: .82rem; display: inline-flex; align-items: center; gap: 6px; }
+.filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--page); }
+.deep-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.link-btn { border: 0; background: none; color: var(--accent); font-size: .85rem; padding: 4px; }
+details.sec { border: 1px solid var(--line); background: var(--page); border-radius: 12px; margin-top: 8px; }
+details.sec > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .95rem; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: "+"; margin-inline-start: auto; color: var(--muted); font-weight: 400; font-size: 1.2rem; line-height: 1; }
+details.sec[open] > summary::after { content: "−"; }
+details.sec .kind { color: var(--muted); font-weight: 400; font-size: .75rem; }
+details.sec .body { padding: 0 14px 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+.waqi { margin-top: 12px; border: 1px solid var(--k-qiraat); border-radius: var(--radius); padding: 14px 16px 4px; background: var(--page); }
+.waqi .label { color: var(--k-qiraat); }
+.waqi .tag { font-family: var(--f-ui); font-size: .72rem; color: var(--muted); font-weight: 400; margin-inline-start: 6px; }
+.faida { margin-top: 16px; border-inline-start: 4px solid var(--gold); background: var(--gold-soft); border-radius: 10px; padding: 14px 16px 4px; }
+.faida .label { color: var(--gold); }
+.empty { color: var(--muted); font-size: .9rem; padding: 10px 2px; }
+
+/* mushaf view */
+.mushaf { background: var(--page); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 18px; margin-top: 8px; }
+.basmala { font-family: var(--f-quran); text-align: center; font-size: calc(var(--fs) * 1.6); margin-bottom: 8px; color: var(--accent); }
+.mushaf-text { font-family: var(--f-quran); font-size: calc(var(--fs) * 1.6); line-height: 2.4; text-align: justify; margin: 0; }
+.m-ayah { cursor: pointer; border-radius: 6px; }
+.m-ayah:hover, .m-ayah:focus-visible { background: var(--accent-soft); }
+.hint { color: var(--muted); font-size: .82rem; text-align: center; margin-top: 10px; }
+
+.footer { color: var(--muted); font-size: .78rem; text-align: center; margin-top: 28px; line-height: 1.8; }
+.loading { padding: 40px 0; text-align: center; color: var(--muted); }
+@media (max-width: 480px) {
+  .ayah-text { font-size: calc(var(--fs) * 1.55); }
+  .s-card { grid-template-columns: auto 1fr; }
+  .s-prog { grid-column: 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page, .simple { animation: rise .25s ease-out; }
+  @keyframes rise { from { transform: translateY(4px); opacity: .6; } to { transform: none; opacity: 1; } }
+}
+
+/* one-screen ayah view: the page never scrolls; the ayah sits on top, every section is a chip, and the chosen section fills the rest, paged sideways */
+body.fixed { margin: 0; overflow: hidden; overscroll-behavior: none; }
+body.fixed #app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+body.fixed .bar { position: static; padding-block: 8px 6px; gap: 6px; flex: none; }
+body.fixed .bar .icon-btn { height: 34px; min-width: 34px; }
+body.fixed .bar-title h1 { font-size: 1.15rem; }
+body.fixed .tabs { padding: 3px; }
+body.fixed .tabs button { padding: 5px 6px; font-size: .82rem; }
+body.fixed .chip-n { height: 28px; min-width: 32px; font-size: .8rem; }
+.stage { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.stage .page { margin-top: 0; padding: 12px 14px 10px; flex: none; animation: none; }
+.stage .ayah-text { max-height: 24vh; max-height: 24dvh; overflow: hidden; line-height: 2.05; }
+.stage .page-tools { margin-top: 6px; }
+.stage .page-tools .icon-btn { height: 30px; min-width: 30px; font-size: .82rem; padding: 0 8px; }
+.stage .done-btn { padding: 3px 10px; font-size: .78rem; }
+.kchips { display: flex; flex-wrap: wrap; gap: 5px; flex: none; }
+.kchips button { border: 1px solid var(--line); background: var(--page); border-radius: 999px; padding: 3px 10px; font-size: .78rem; display: inline-flex; align-items: center; gap: 5px; line-height: 1.6; }
+.kchips button[aria-selected="true"] { background: var(--kc); border-color: var(--kc); color: var(--page); font-weight: 600; }
+.kchips button[aria-selected="true"] .dot { background: var(--page); }
+.panel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--kc, var(--accent)); border-radius: 12px; padding: 10px 14px 6px; }
+.panel-head { display: flex; align-items: baseline; gap: 8px; flex: none; margin-bottom: 6px; }
+.panel-head .label { margin: 0; color: var(--kc, var(--accent)); }
+.panel-head .tag { font-size: .72rem; color: var(--muted); }
+.viewport { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.flow { height: 100%; column-fill: auto; column-gap: 32px; transition: transform .25s ease; }
+.flow .read p, .flow p { max-width: none; }
+.flow h3.sec-t { font-family: var(--f-display); font-size: .88rem; color: var(--kc2, var(--accent)); margin: .2em 0 .35em; break-after: avoid; display: flex; align-items: center; gap: 6px; }
+.flow h3.sec-t .dot { background: var(--kc2, var(--accent)); }
+.flow .grp { margin-bottom: .8em; }
+.flow .end { display: block; height: 1px; }
+.pager { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; min-height: 30px; }
+.pager .pg { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pager .dots { display: flex; gap: 5px; }
+.pager .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+.pager .dots i.on { background: var(--kc, var(--accent)); }
+.pager button { height: 28px; border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 0 10px; font-size: .8rem; }
+.pager button[disabled] { opacity: .35; cursor: default; }
+@media (min-width: 900px) {
+  body.fixed #app { max-width: 1280px; }
+  .stage { display: grid; grid-template-columns: minmax(320px, 36%) 1fr; grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: 8px; }
+  .stage .page { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .stage .ayah-text { max-height: 46vh; max-height: 46dvh; }
+  .stage .kchips { grid-column: 2; grid-row: 1; }
+  .stage .panel { grid-column: 2; grid-row: 2 / span 2; }
+  .stage .side { grid-column: 1; grid-row: 3; min-height: 0; display: flex; flex-direction: column; }
+}
+@media (max-width: 899px) { .stage .side { display: none; } }
+@media (max-height: 640px) { .stage .ayah-text { max-height: 18vh; max-height: 18dvh; } }
+
+body.fixed .bar-row { gap: 6px; }
+body.fixed .bar .done-btn { flex: none; padding: 4px 9px; font-size: .74rem; white-space: nowrap; }
+.navrow { display: flex; gap: 6px; align-items: center; }
+.navrow .chips { flex: 1; min-width: 0; padding-bottom: 0; scrollbar-width: none; }
+.navrow .chips::-webkit-scrollbar { display: none; }
+body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
+.nav-arrow[disabled] { opacity: .35; }
+@media (max-width: 899px) {
+  .kchips { gap: 4px; }
+  .kchips button { padding: 1px 8px; font-size: .74rem; }
+  .stage { gap: 6px; }
+  .stage .page { padding: 8px 10px; }
+  .stage .page::before { inset: 4px; }
+  .stage .ayah-text { max-height: 21vh; max-height: 21dvh; }
+  .panel { padding: 8px 12px 4px; }
+}
+
+/* bento view (trial on Al-Fatiha): the ayah sits in the middle and every section is a box around it, all on one screen */
+.bento { flex: 1; min-height: 0; display: grid; gap: 8px; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); grid-auto-flow: row dense; }
+.bento .core { grid-column: var(--cc); grid-row: var(--cr); background: var(--page); border: 1px solid var(--gold); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 14px; position: relative; min-height: 0; overflow: hidden; }
+.bento .core::before { content: ""; position: absolute; inset: 5px; border: 1px solid var(--gold-soft); border-radius: 10px; pointer-events: none; }
+.bento .core .ayah-text { max-height: none; overflow: visible; line-height: 2.1; }
+@media (max-width: 699px) { .box .tag { display: none; } .box { padding: 5px 8px; } }
+.bento .core .cap { font-size: .72rem; color: var(--muted); margin-top: 4px; position: relative; }
+.box { min-height: 0; overflow: hidden; background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--kc); border-radius: 10px; padding: 6px 10px 6px; display: flex; flex-direction: column; text-align: start; position: relative; cursor: zoom-in; font: inherit; color: inherit; }
+.box:hover { border-color: var(--kc); }
+.box h2 { flex: none; font-family: var(--f-display); font-size: .76rem; color: var(--kc); display: flex; align-items: center; gap: 5px; margin: 0 0 2px; }
+.box h2 .dot { background: var(--kc); }
+.box .txt { flex: 1; min-height: 0; overflow: hidden; font-family: var(--f-read); line-height: 1.75; font-size: 14px; }
+.box .txt p, .box .txt ul, .box .txt ol { margin: 0 0 .35em; max-width: none; }
+.box .txt ul, .box .txt ol { padding-inline-start: 1.1em; }
+.box .txt li { margin-bottom: .15em; }
+.box .txt h3.sec-t { font-size: .92em; margin: .15em 0 .1em; }
+.box .txt .grp { margin-bottom: .3em; }
+.box .txt .q { font-size: 1.05em; }
+.box.clip .txt { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+.box.clip::after { content: "المزيد"; position: absolute; bottom: 4px; left: 8px; font-size: .68rem; font-weight: 600; color: var(--kc); background: var(--page); border: 1px solid var(--kc); border-radius: 999px; padding: 0 7px; line-height: 1.6; }
+.box.faida-box { background: var(--gold-soft); }
+.box.waqi-box .tag { font-family: var(--f-ui); font-weight: 400; font-size: .62rem; color: var(--muted); }
+.sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 20; display: grid; place-items: center; padding: 16px; }
+.sheet { background: var(--page); border-radius: 14px; border-top: 4px solid var(--kc); width: min(720px, 100%); max-height: 86vh; max-height: 86dvh; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 8px; border-bottom: 1px solid var(--line); }
+.sheet-head h2 { font-family: var(--f-display); font-size: 1rem; color: var(--kc); }
+.sheet-body { padding: 12px 16px 6px; overflow-y: auto; }
+
+.vsw { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 10px; padding: 2px; background: var(--page); gap: 2px; }
+.vsw button { border: 0; background: transparent; border-radius: 8px; padding: 4px 8px; font-size: .76rem; color: var(--muted); }
+.vsw button[aria-checked="true"] { background: var(--accent); color: var(--page); font-weight: 600; }
+.navrow .done-btn { flex: none; padding: 3px 9px; font-size: .74rem; white-space: nowrap; }
+@media (max-width: 480px) { .vsw button { padding: 4px 6px; font-size: .72rem; } .bar-row .icon-btn { padding: 0 7px; } .bar-row { gap: 5px; } }
+
+.bar-title h1, .bar-title .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) { .bar-title .pre { display: none; } .bar-title h1 { font-size: 1.1rem !important; } .bar-row .icon-btn[data-go=""] { padding: 0 6px; font-size: .82rem; } }
+</style>
+
+<div id="app" lang="ar"><div class="loading">جارٍ التحميل…</div></div>
+
+<script>
+(() => {
+  const KINDS = {
+    kalimat: "معاني الكلمات", tafsir: "أقوال المفسرين", lugha: "اللغة والبلاغة", qiraat: "القراءات", nuzul: "أسباب النزول",
+    ijaz: "الإعجاز", rabt: "الربط بالآيات", later: "العلماء المتأخرون", hadith: "الحديث", ahkam: "الأحكام", shubha: "شبهات معاصرة"
+  };
+  const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const app = document.getElementById("app");
+  const cache = {};
+  let index = null;
+  const st = { filter: "all", openAll: false };
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+  let fs = store.get("fs", 1.06);
+  const applyFs = () => document.documentElement.style.setProperty("--fs", fs + "rem");
+  applyFs();
+
+  const done = id => new Set(store.get("done-" + id, []));
+  const toggleDone = (id, n) => { const s = done(id); s.has(n) ? s.delete(n) : s.add(n); store.set("done-" + id, [...s]); };
+
+  async function load(path) {
+    if (!cache[path]) cache[path] = fetch(path).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return cache[path];
+  }
+
+  function parseHash() {
+    const h = location.hash.slice(1);
+    const m = h.match(/^s(\d+)(?:-(a(\d+)|about|mushaf|end))?$/);
+    if (!m) return { view: "home" };
+    const id = +m[1];
+    if (m[3]) return { view: "ayah", id, n: +m[3] };
+    if (m[2]) return { view: m[2], id };
+    return { view: "ayah", id, n: store.get("last-" + id, 1) };
+  }
+  const go = h => { if (location.hash !== "#" + h) location.hash = h; else render(); };
+
+  function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content; }
+
+  async function render() {
+    if (!index) index = await load("data/index.json");
+    const r = parseHash();
+    if (r.view === "home") return renderHome();
+    const s = await load(`data/s${r.id}.json`).catch(() => null);
+    if (!s) { app.innerHTML = `<div class="loading">لم أجد هذه السورة. <button class="link-btn" data-go="">العودة للفهرس</button></div>`; return; }
+    if (r.view === "ayah") return renderAyah(s, Math.min(Math.max(r.n, 1), s.count));
+    return renderAux(s, r.view);
+  }
+
+  function renderHome() {
+    document.body.classList.remove("fixed");
+    document.title = "أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا";
+    const cards = index.map(s => {
+      const d = done(s.id).size;
+      return `<button class="s-card" data-go="s${s.id}">
+        <span class="s-num">${AR(s.id)}</span>
+        <span><span class="s-name">سورة ${s.name}</span><div class="s-meta">${s.place} · ${AR(s.count)} آية</div><div class="s-blurb">${s.blurb}</div></span>
+        <span class="s-prog">${d ? `تدبّرت ${AR(d)} من ${AR(s.count)}` : "ابدأ"}</span>
+      </button>`;
+    }).join("");
+    const legend = Object.entries(KINDS).map(([k, v]) => `<span><i class="dot" style="--kc:var(--k-${k})"></i>${v}</span>`).join("");
+    app.innerHTML = `
+      <header class="home-head">
+        <h1>أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا</h1>
+        <div class="verse">﴿إِنَّ فِي ذَٰلِكَ لَذِكْرَىٰ لِمَن كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ﴾</div>
+        <p>شرح ميسر للقرآن الكريم آيةً آية: معنى بسيط لكل قارئ، ثم أقسام للتعمّق من كتب التفسير واللغة والحديث، على منهج أهل السنة والجماعة.</p>
+      </header>
+      <div class="list">${cards}</div>
+      <section class="note">
+        <h2>كيف تقرأ هذا الشرح</h2>
+        <div>لكل آية «المعنى ببساطة» أولًا، ثم «في واقعنا اليوم» وهو تنزيل لمعنى الآية على حياتنا المعاصرة من تأملي أنا لا من كتب التفسير، ثم أقسام «للتعمّق» وفي آخرها فائدة عملية. ولصفحة الآية ثلاث طرق عرض تختارها من أعلى الصفحة، ويُحفظ اختيارك: «صفحة» متتابعة تمرّرها وأقسامها تُفتح وتُطوى، و«لوحة» في شاشة واحدة تختار فيها القسم بالأزرار وتقلّب صفحاته، و«مربعات» تُظهر كل الأقسام معًا حول الآية وتفتح أي مربع كاملًا بالضغط عليه. ما نُسب إلى عالم منقول بالمعنى لا باللفظ، إلا ما بين علامتي تنصيص. وكل ما لم أتحقق منه بعد عليه علامة <span class="flag">تحقق</span>. هذا شرح مساعد للفهم والتدبر، وليس فتوى.</div>
+        <div class="legend">${legend}</div>
+      </section>
+      <p class="footer">نص الآيات بالرسم العثماني من موسوعة القرآن الكريم (QuranEnc).</p>`;
+  }
+
+  function bar(s, active, n) {
+    const d = done(s.id);
+    const doneBtn = active === "ayah" ? `<button class="done-btn" data-done="${n}" aria-pressed="${d.has(n)}">${d.has(n) ? "✓ تدبّرتها" : "تدبّرتها؟"}</button>` : "";
+    const chips = active === "ayah" ? `<div class="navrow">
+      <button class="icon-btn nav-arrow" data-go="s${s.id}-a${n - 1}" ${n === 1 ? "disabled" : ""} aria-label="الآية السابقة">→</button>
+      <div class="chips" role="navigation" aria-label="الآيات">${
+      s.ayat.map(a => `<button class="chip-n${d.has(a.n) ? " done" : ""}" data-go="s${s.id}-a${a.n}" ${a.n === n ? 'aria-current="true"' : ""} aria-label="الآية ${a.n}">${AR(a.n)}</button>`).join("")}</div>
+      ${mode === "scroll" ? "" : doneBtn}
+      <button class="icon-btn nav-arrow" data-go="s${s.id}-a${n + 1}" ${n === s.count ? "disabled" : ""} aria-label="الآية التالية">←</button></div>` : "";
+    const tab = (v, label, h) => `<button role="tab" aria-selected="${active === v}" data-go="${h}">${label}</button>`;
+    return `<div class="bar">
+      <div class="bar-row">
+        <button class="icon-btn" data-go="" aria-label="الفهرس">الفهرس</button>
+        <div class="bar-title"><h1><span class="pre">سورة </span>${s.name}</h1><div class="sub">${s.place} · ${AR(s.count)} آية · تدبّرت ${AR(d.size)}</div></div>
+        ${active === "ayah" ? `<div class="vsw" role="radiogroup" aria-label="طريقة العرض">${VIEWS.map(([k, l, d]) => `<button role="radio" data-view="${k}" aria-checked="${mode === k}" title="${d}">${l}</button>`).join("")}</div>` : ""}
+        <button class="icon-btn" data-fs="-1" aria-label="تصغير الخط">أ−</button>
+        <button class="icon-btn" data-fs="1" aria-label="تكبير الخط">أ+</button>
+      </div>
+      <div class="tabs" role="tablist">
+        ${tab("ayah", "الآيات", `s${s.id}-a${store.get("last-" + s.id, 1)}`)}
+        ${tab("mushaf", "المصحف", `s${s.id}-mushaf`)}
+        ${tab("about", "عن السورة", `s${s.id}-about`)}
+        ${tab("end", "الخلاصة", `s${s.id}-end`)}
+      </div>
+      ${chips}
+    </div>`;
+  }
+
+  function sectionsHtml(secs) {
+    const shown = secs.filter(x => st.filter === "all" || x.kind === st.filter);
+    if (!shown.length) return `<div class="empty">لا يوجد في هذه الآية قسم من هذا النوع.</div>`;
+    return shown.map(x => `<details class="sec" ${st.openAll ? "open" : ""}>
+      <summary><i class="dot" style="--kc:var(--k-${x.kind})"></i><span>${x.title}</span><span class="kind">${KINDS[x.kind] && KINDS[x.kind] !== x.title ? KINDS[x.kind] : ""}</span></summary>
+      <div class="body read">${x.html}</div></details>`).join("");
+  }
+
+  function filtersHtml(secs) {
+    const present = Object.keys(KINDS).filter(k => secs.some(x => x.kind === k));
+    const b = (k, label) => `<button data-filter="${k}" aria-pressed="${st.filter === k}">${k !== "all" ? `<i class="dot" style="--kc:var(--k-${k})"></i>` : ""}${label}</button>`;
+    return `<div class="filters">${b("all", "الكل")}${present.map(k => b(k, KINDS[k])).join("")}</div>`;
+  }
+
+  const SHORT = { simple: "ببساطة", waqi: "في واقعنا", kalimat: "الكلمات", tafsir: "التفسير", lugha: "اللغة", qiraat: "القراءات",
+    nuzul: "النزول", ijaz: "الإعجاز", rabt: "الربط", later: "المتأخرون", hadith: "الحديث", ahkam: "الأحكام", shubha: "شبهات", faida: "فائدة", all: "الكل" };
+  const COLOR = { simple: "accent", waqi: "k-qiraat", faida: "gold", all: "ink" };
+  const kc = k => `var(--${COLOR[k] || "k-" + k})`;
+  const wide = () => window.innerWidth >= 900;
+
+  function ayahTabs(a) {
+    const tabs = [{ k: "simple", title: "المعنى ببساطة", html: a.simple }];
+    if (a.waqi) tabs.push({ k: "waqi", title: "في واقعنا اليوم", tag: "تأمل معاصر، وليس تفسيرًا منقولًا", html: a.waqi });
+    Object.keys(KINDS).forEach(k => {
+      const g = a.sections.filter(x => x.kind === k);
+      if (!g.length) return;
+      const html = g.map(x => (g.length > 1 || x.title !== KINDS[k] ? `<h3 class="sec-t">${x.title}</h3>` : "") + `<div class="grp">${x.html}</div>`).join("");
+      const bare = g.map(x => (g.length > 1 ? `<h3 class="sec-t">${x.title}</h3>` : "") + `<div class="grp">${x.html}</div>`).join("");
+      tabs.push({ k, title: KINDS[k], html, bare });
+    });
+    if (a.faida) tabs.push({ k: "faida", title: "فائدة عملية", html: a.faida });
+    const all = tabs.filter(x => !wide() || (x.k !== "simple" && x.k !== "waqi"));
+    tabs.push({ k: "all", title: wide() ? "كل أقسام التعمّق" : "كل الشرح", html: all.map(x =>
+      `<h3 class="sec-t" style="--kc2:${kc(x.k)}"><i class="dot"></i>${x.title}</h3>${x.bare || `<div class="grp">${x.html}</div>`}`).join("") });
+    return tabs;
+  }
+
+  const panelHtml = (id, tab) => `<section class="panel" id="${id}" style="--kc:${kc(tab.k)}">
+      <div class="panel-head"><div class="label">${tab.title}</div>${tab.tag ? `<span class="tag">${tab.tag}</span>` : ""}</div>
+      <div class="viewport"><div class="flow read">${tab.html}<span class="end"></span></div></div>
+      <div class="pager"><button data-pg="-1" aria-label="الصفحة السابقة">→</button><span class="dots"></span><span class="pg"></span><button data-pg="1" aria-label="الصفحة التالية">←</button></div>
+    </section>`;
+
+  // Lay a panel's text out in columns the width of the panel, then show one page of columns at a time.
+  function layoutPanel(panel) {
+    const vp = panel.querySelector(".viewport"), flow = panel.querySelector(".flow");
+    const W = vp.clientWidth, gap = 32, cols = W >= 1000 ? 3 : W >= 640 ? 2 : 1;
+    flow.style.columnCount = cols; flow.style.columnGap = gap + "px"; flow.style.transform = "";
+    const fr = flow.getBoundingClientRect(), er = flow.querySelector(".end").getBoundingClientRect();
+    const pages = Math.max(1, Math.floor((fr.right - er.right + 1) / (W + gap)) + 1);
+    panel._pages = pages; panel._step = W + gap;
+    panel._page = Math.min(panel._page || 0, pages - 1);
+    showPage(panel);
+  }
+  function showPage(panel) {
+    const p = panel._page, n = panel._pages;
+    panel.querySelector(".flow").style.transform = `translateX(${p * panel._step}px)`;
+    panel.querySelector(".pg").textContent = n > 1 ? `صفحة ${AR(p + 1)} من ${AR(n)}` : "";
+    panel.querySelector(".dots").innerHTML = n > 1 && n <= 12 ? Array.from({ length: n }, (_, i) => `<i class="${i === p ? "on" : ""}"></i>`).join("") : "";
+    const [prev, next] = panel.querySelectorAll("[data-pg]");
+    prev.disabled = p === 0; next.disabled = p >= n - 1;
+    panel.querySelector(".pager").style.visibility = n > 1 ? "visible" : "hidden";
+  }
+  function turn(panel, d) {
+    const p = (panel._page || 0) + d;
+    if (p < 0 || p >= panel._pages) return false;
+    panel._page = p; showPage(panel); return true;
+  }
+
+  // Shrink the ayah's font until the whole ayah fits its box.
+  function fitAyah() {
+    const el = app.querySelector(".stage .ayah-text"); if (!el) return;
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollHeight > el.clientHeight + 1 && size > 15) { size -= 1; el.style.fontSize = size + "px"; }
+  }
+
+  function layoutAll() { fitAyah(); app.querySelectorAll(".panel").forEach(layoutPanel); }
+
+
+  const VIEWS = [["scroll", "صفحة", "صفحة متتابعة تمرّرها"], ["panel", "لوحة", "شاشة واحدة بأزرار الأقسام"], ["bento", "مربعات", "كل الأقسام في مربعات حول الآية"]];
+  let mode = store.get("view", "bento");
+  function renderBento(s, n) {
+    store.set("last-" + s.id, n);
+    document.title = `${s.name} ${n} · أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا`;
+    document.body.classList.add("fixed");
+    const a = s.ayat[n - 1];
+    const boxes = ayahTabs(a).filter(x => x.k !== "all");
+    const phone = window.innerWidth < 700;
+    const cols = phone ? 2 : 4, coreW = 2, coreH = phone ? 1 : 2;
+    const N = boxes.length, rows = Math.ceil((N + coreW * coreH) / cols);
+    let spare = rows * cols - N - coreW * coreH;
+    const len = x => x.html.replace(/<[^>]+>/g, "").length;
+    const wideOnes = new Set([...boxes].sort((p, q) => (q.k === "simple") - (p.k === "simple") || len(q) - len(p)).slice(0, spare).map(x => x.k));
+    const cr = Math.floor((rows - coreH) / 2) + 1, cc = Math.floor((cols - coreW) / 2) + 1;
+    app.innerHTML = bar(s, "ayah", n) + `
+      <div class="bento" style="--cols:${cols};--rows:${rows};--cc:${cc} / span ${coreW};--cr:${cr} / span ${coreH}">
+        <article class="core"><p class="ayah-text">${a.text}<span class="ayah-no">${AR(n)}</span></p><div class="cap">سورة ${s.name} · الآية ${AR(n)}</div></article>
+        ${boxes.map(x => `<button class="box${x.k === "faida" ? " faida-box" : ""}${x.k === "waqi" ? " waqi-box" : ""}" data-box="${x.k}" style="--kc:${kc(x.k)}${wideOnes.has(x.k) ? ";grid-column:span 2" : ""}">
+          <h2><i class="dot"></i>${x.title}${x.tag ? ` <span class="tag">${x.k === "waqi" ? "تأمل معاصر" : x.tag}</span>` : ""}</h2><div class="txt read">${x.bare || x.html}</div></button>`).join("")}
+      </div>`;
+    app._boxes = boxes;
+    const c = app.querySelector('.chip-n[aria-current="true"]');
+    if (c) c.scrollIntoView({ block: "nearest", inline: "center" });
+    fitBento();
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(fitBento);
+  }
+  // Shrink each box's text until it fits; boxes that still overflow fade out and open in full when tapped.
+  function fitBento() {
+    const core = app.querySelector(".bento .ayah-text");
+    if (core) {
+      const box = core.parentElement, cap = box.querySelector(".cap");
+      const avail = box.clientHeight - 24 - (cap ? cap.offsetHeight + 4 : 0);
+      let z = window.innerWidth < 700 ? 30 : 38; core.style.fontSize = z + "px";
+      while (core.offsetHeight > avail && z > 14) { z -= 1; core.style.fontSize = z + "px"; }
+    }
+    const top = Math.round(fs * 15), min = 11.5;
+    app.querySelectorAll(".box").forEach(b => {
+      const tx = b.querySelector(".txt"); let z = top; tx.style.fontSize = z + "px"; b.classList.remove("clip");
+      while (tx.scrollHeight > tx.clientHeight + 1 && z > min) { z -= 0.5; tx.style.fontSize = z + "px"; }
+      if (tx.scrollHeight > tx.clientHeight + 1) b.classList.add("clip");
+    });
+  }
+  function openSheet(k) {
+    const x = (app._boxes || []).find(b => b.k === k); if (!x) return;
+    const bg = document.createElement("div"); bg.className = "sheet-bg";
+    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" style="--kc:${kc(x.k)}"><div class="sheet-head"><h2>${x.title}</h2><button class="icon-btn" data-close aria-label="إغلاق">✕</button></div><div class="sheet-body read">${x.html}</div></div>`;
+    bg.addEventListener("click", e => { if (e.target === bg || e.target.closest("[data-close]")) bg.remove(); });
+    document.body.appendChild(bg); bg.querySelector("[data-close]").focus();
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".sheet-bg").forEach(x => x.remove()); });
+
+  function renderAyah(s, n) {
+    if (mode === "bento") return renderBento(s, n);
+    if (mode === "scroll") return renderScroll(s, n);
+    store.set("last-" + s.id, n);
+    document.title = `${s.name} ${n} · أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا`;
+    document.body.classList.add("fixed");
+    const a = s.ayat[n - 1];
+    const isDone = done(s.id).has(n);
+    const tabs = ayahTabs(a);
+    const main = tabs.filter(x => !wide() || (x.k !== "simple" && x.k !== "waqi"));
+    if (!main.some(x => x.k === st.tab)) st.tab = wide() ? "all" : "simple";
+    const cur = main.find(x => x.k === st.tab);
+    const sideTab = { k: "simple", title: "المعنى ببساطة", html: a.simple + (a.waqi ? `<h3 class="sec-t" style="--kc2:var(--k-qiraat)"><i class="dot"></i>في واقعنا اليوم <span class="tag" style="font-family:var(--f-ui);font-size:.7rem;color:var(--muted);font-weight:400">تأمل معاصر</span></h3>${a.waqi}` : "") };
+    app.innerHTML = bar(s, "ayah", n) + `
+      <div class="stage">
+        <article class="page">
+          <p class="ayah-text">${a.text}<span class="ayah-no">${AR(n)}</span></p>
+        </article>
+        <div class="kchips" role="tablist" aria-label="أقسام الشرح">${main.map(x =>
+          `<button role="tab" data-tab="${x.k}" aria-selected="${x.k === st.tab}" style="--kc:${kc(x.k)}"><i class="dot" style="--kc:${kc(x.k)}"></i>${SHORT[x.k]}</button>`).join("")}</div>
+        ${panelHtml("main-panel", cur)}
+        ${wide() ? `<div class="side">${panelHtml("side-panel", sideTab)}</div>` : ""}
+      </div>`;
+    const c = app.querySelector('.chip-n[aria-current="true"]');
+    if (c) c.scrollIntoView({ block: "nearest", inline: "center" });
+    layoutAll();
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(layoutAll);
+  }
+
+  function renderScroll(s, n) {
+    document.body.classList.remove("fixed");
+    store.set("last-" + s.id, n);
+    document.title = `${s.name} ${n} · أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا`;
+    const a = s.ayat[n - 1];
+    const isDone = done(s.id).has(n);
+    if (st.filter !== "all" && !a.sections.some(x => x.kind === st.filter)) st.filter = "all";
+    app.innerHTML = bar(s, "ayah", n) + `
+      <article class="page">
+        <p class="ayah-text">${a.text}<span class="ayah-no">${AR(n)}</span></p>
+        <div class="page-tools">
+          <button class="done-btn" data-done="${n}" aria-pressed="${isDone}">${isDone ? "تدبّرتها" : "علّمها: تدبّرتها"}</button>
+          <div class="nav-pair">
+            <button class="icon-btn" data-go="s${s.id}-a${n - 1}" ${n === 1 ? "disabled" : ""} aria-label="الآية السابقة">→ السابقة</button>
+            <button class="icon-btn" data-go="s${s.id}-a${n + 1}" ${n === s.count ? "disabled" : ""} aria-label="الآية التالية">التالية ←</button>
+          </div>
+        </div>
+      </article>
+      <section class="block simple"><div class="label">المعنى ببساطة</div><div class="read">${a.simple}</div></section>
+      ${a.waqi ? `<section class="waqi"><div class="label">في واقعنا اليوم<span class="tag">تأمل معاصر، وليس تفسيرًا منقولًا</span></div><div class="read">${a.waqi}</div></section>` : ""}
+      <section class="block">
+        <div class="deep-head"><div class="label">للتعمّق</div><button class="link-btn" data-openall>${st.openAll ? "طيّ الكل" : "فتح الكل"}</button></div>
+        ${filtersHtml(a.sections)}
+        <div id="secs">${sectionsHtml(a.sections)}</div>
+      </section>
+      ${a.faida ? `<section class="faida"><div class="label">فائدة عملية</div><div class="read">${a.faida}</div></section>` : ""}
+      <p class="footer">${n < s.count ? `التالية: الآية ${AR(n + 1)}` : "انتهت السورة. اقرأ الخلاصة والمصادر من تبويب «الخلاصة»."}</p>`;
+    const cur = app.querySelector('.chip-n[aria-current="true"]');
+    if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  function renderAux(s, view) {
+    document.body.classList.remove("fixed");
+    document.title = `سورة ${s.name} · أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا`;
+    let body = "";
+    if (view === "mushaf") {
+      const bas = s.id !== 1 && s.id !== 9 ? `<div class="basmala">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>` : "";
+      body = `<div class="mushaf">${bas}<p class="mushaf-text">${s.ayat.map(a => `<span class="m-ayah" role="link" tabindex="0" data-go="s${s.id}-a${a.n}">${a.text}<span class="ayah-no">${AR(a.n)}</span></span>`).join(" ")}</p>
+        <div class="hint">اضغط على أي آية لتفتح شرحها.</div></div>`;
+    } else if (view === "about") {
+      const i = s.intro;
+      body = `<section class="block simple"><div class="label">المعنى ببساطة</div><div class="read">${i.simple}</div></section>
+        <section class="block"><div class="deep-head"><div class="label">للتعمّق</div></div>
+        ${i.sections.map(x => `<details class="sec" open><summary><i class="dot" style="--kc:var(--k-${x.kind})"></i><span>${x.title}</span></summary><div class="body read">${x.html}</div></details>`).join("")}</section>`;
+    } else {
+      body = s.outro.map(o => o.html !== undefined
+        ? `<details class="sec" open><summary>${o.title}</summary><div class="body read">${o.html}</div></details>`
+        : `<details class="sec" open><summary>${o.title}</summary><div class="body read">${o.simple}${o.sections.map(x => `<h3 class="label" style="margin-top:10px">${x.title}</h3>${x.html}`).join("")}</div></details>`).join("");
+      body = `<section class="block">${body}</section>`;
+    }
+    app.innerHTML = bar(s, view) + body + `<p class="footer">نص الآيات بالرسم العثماني من موسوعة القرآن الكريم.</p>`;
+  }
+
+  app.addEventListener("click", e => {
+    const t = e.target.closest("button, .m-ayah");
+    if (!t) return;
+    if (t.dataset.go !== undefined) { go(t.dataset.go); if (!t.closest(".chips")) window.scrollTo({ top: 0 }); return; }
+    if (t.dataset.fs) { fs = Math.min(1.5, Math.max(0.9, +(fs + t.dataset.fs * 0.08).toFixed(2))); store.set("fs", fs); applyFs(); layoutAll(); fitBento(); return; }
+    if (t.dataset.view) { mode = t.dataset.view; store.set("view", mode); render(); return; }
+    if (t.dataset.filter) { st.filter = t.dataset.filter; render(); return; }
+    if (t.dataset.box) { openSheet(t.dataset.box); return; }
+    if (t.dataset.tab) { st.tab = t.dataset.tab; render(); return; }
+    if (t.dataset.pg) { turn(t.closest(".panel"), +t.dataset.pg); return; }
+    if (t.hasAttribute("data-openall")) { st.openAll = !st.openAll; render(); return; }
+    if (t.dataset.done) { const r = parseHash(); toggleDone(r.id, +t.dataset.done); render(); return; }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.classList && e.target.classList.contains("m-ayah")) { go(e.target.dataset.go); window.scrollTo({ top: 0 }); return; }
+    if (e.target.closest("input,textarea")) return;
+    const r = parseHash();
+    if (r.view !== "ayah") return;
+    const mp = document.getElementById("main-panel");
+    if (mp && (e.key === "PageDown" || e.key === "ArrowDown")) { e.preventDefault(); turn(mp, 1); return; }
+    if (mp && (e.key === "PageUp" || e.key === "ArrowUp")) { e.preventDefault(); turn(mp, -1); return; }
+    if (e.key === "ArrowLeft") go(`s${r.id}-a${r.n + 1}`);
+    if (e.key === "ArrowRight" && r.n > 1) go(`s${r.id}-a${r.n - 1}`);
+  });
+  // swipe between ayat on phones (RTL: swipe left = next)
+  let sx = null, sy = null;
+  app.addEventListener("touchstart", e => { const p = e.touches[0]; sx = p.clientX; sy = p.clientY; }, { passive: true });
+  app.addEventListener("touchend", e => {
+    if (sx == null || e.target.closest(".chips,.filters,.tbl")) return;
+    const p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; sx = null;
+    if (Math.abs(dx) < 60 || Math.abs(dy) > 60) return;
+    const r = parseHash(); if (r.view !== "ayah") return;
+    const pn = e.target.closest(".panel");
+    if (pn) { turn(pn, dx < 0 ? 1 : -1); return; }
+    go(`s${r.id}-a${dx < 0 ? r.n + 1 : r.n - 1}`);
+  });
+  window.addEventListener("hashchange", () => { st.tab = st.tab; render(); });
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (document.body.classList.contains("fixed")) render(); }, 150); });
+  render().catch(err => { app.innerHTML = `<div class="loading">تعذّر تحميل البيانات. أعد تحميل الصفحة.</div>`; console.error(err); });
+})();
+</script>
