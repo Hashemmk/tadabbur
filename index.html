@@ -178,7 +178,7 @@ body.fixed .chip-n { height: 28px; min-width: 32px; font-size: .8rem; }
 .kchips button[aria-selected="true"] { background: var(--kc); border-color: var(--kc); color: var(--page); font-weight: 600; }
 .kchips button[aria-selected="true"] .dot { background: var(--page); }
 .panel { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--page); border: 1px solid var(--line); border-top: 3px solid var(--kc, var(--accent)); border-radius: 12px; padding: 10px 14px 6px; }
-.panel-head { display: flex; align-items: baseline; gap: 8px; flex: none; margin-bottom: 6px; }
+.panel-head { display: flex; align-items: center; gap: 8px; flex: none; margin-bottom: 6px; }
 .panel-head .label { margin: 0; color: var(--kc, var(--accent)); }
 .panel-head .tag { font-size: .72rem; color: var(--muted); }
 .viewport { flex: 1; min-height: 0; overflow: hidden; position: relative; }
@@ -260,6 +260,93 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
 
 .bar-title h1, .bar-title .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 480px) { .bar-title .pre { display: none; } .bar-title h1 { font-size: 1.1rem !important; } .bar-row .icon-btn[data-go=""] { padding: 0 6px; font-size: .82rem; } }
+
+/* notes, marks and copy */
+.act-btn { flex: none; height: 28px; min-width: 32px; padding: 0 7px; border: 1px solid var(--line); background: var(--page); border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: .8rem; line-height: 1; white-space: nowrap; }
+.act-btn:hover { border-color: var(--gold); }
+.act-btn.on { border-color: var(--gold); background: var(--gold-soft); }
+.acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.acts .act-btn { height: 32px; padding: 0 11px; border-radius: 999px; }
+.m-e { font-size: .95em; line-height: 1; }
+.m-dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; flex: none; }
+.chip-n.noted::before { content: ""; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.chip-n[aria-current="true"].noted::before { background: var(--page); }
+.cp-btn { margin-inline-start: auto; flex: none; border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 2px 8px; font-size: .74rem; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; font-family: var(--f-ui); font-weight: 500; line-height: 1.6; }
+.cp-btn:hover { color: var(--accent); border-color: var(--accent); }
+.cp-btn svg { width: 13px; height: 13px; }
+.lbl-row { display: flex; align-items: center; gap: 8px; }
+.cp-row { display: flex; justify-content: flex-end; padding-bottom: 8px; }
+.sh-tools { display: flex; gap: 6px; align-items: center; }
+#toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; z-index: 50; background: var(--ink); color: var(--page); padding: 8px 16px; border-radius: 999px; font-size: .88rem; pointer-events: none; transition: opacity .2s, transform .2s; direction: rtl; font-family: var(--f-ui); max-width: calc(100vw - 32px); text-align: center; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+.sel-tb { position: fixed; z-index: 40; display: flex; gap: 2px; background: var(--ink); border-radius: 10px; padding: 3px; box-shadow: 0 4px 14px rgba(0,0,0,.25); direction: rtl; font-family: var(--f-ui); }
+.sel-tb[hidden], .sel-tb button[hidden] { display: none; }
+.sel-tb button { border: 0; background: transparent; color: var(--page); padding: 7px 11px; border-radius: 8px; font-size: .85rem; white-space: nowrap; }
+.sel-tb button:hover { background: rgba(127,127,127,.25); }
+.note-ayah { font-family: var(--f-quran); font-size: 1.05rem; line-height: 1.9; color: var(--accent); margin: 0 0 8px; text-align: center; max-height: 14vh; max-height: 14dvh; overflow: auto; }
+.note-ta { display: block; width: 100%; min-height: 170px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); color: var(--ink); font-family: var(--f-read); font-size: 16px; line-height: 1.9; }
+.note-ta:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+.note-foot { display: flex; align-items: center; gap: 8px; padding: 8px 0 10px; flex-wrap: wrap; }
+.note-foot .sp { flex: 1; }
+.saved { font-size: .78rem; color: var(--muted); }
+.link-btn.danger, .danger { color: #c0392b; }
+.sheet-bg { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.sheet { min-width: 0; }
+.mk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr)); gap: 8px; }
+.mk { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; text-align: start; border: 1px solid var(--line); background: var(--page); border-radius: 12px; padding: 9px 11px; font-size: .9rem; }
+.mk small { grid-column: 2; color: var(--muted); font-size: .72rem; line-height: 1.5; }
+.mk.on { border-color: var(--mc); background: color-mix(in srgb, var(--mc) 15%, var(--page)); font-weight: 600; }
+.mk.on > span::after { content: " ✓"; color: var(--mc); }
+.mk-new { margin-top: 12px; border: 1px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+.mk-new summary { cursor: pointer; color: var(--accent); font-size: .88rem; }
+.mk-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 10px; }
+.mk-form input, .search, .io-paste { border: 1px solid var(--line); background: var(--page); color: var(--ink); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 16px; }
+.mk-form input { flex: 1 1 180px; min-width: 0; }
+.sw { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; padding: 0; }
+.swatch[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--page); }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--page); border-radius: 10px; padding: 7px 14px; font-size: .88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.home-tools { gap: 8px; flex-wrap: wrap; }
+.home-tools .mine { font-size: .85rem; color: var(--accent); }
+.home-tools .mine b { font-weight: 600; color: var(--gold); margin-inline-start: 4px; font-variant-numeric: tabular-nums; }
+.s-prog .nn { display: block; color: var(--gold); margin-top: 2px; }
+.m-ayah.tagged { background: var(--gold-soft); }
+.pg-tools { margin: 10px 0 4px; }
+.search { width: 100%; }
+.pg-hint { color: var(--muted); font-size: .9rem; line-height: 1.8; margin: 12px 0; font-family: var(--f-read); }
+.grp-s { margin-top: 14px; }
+details.grp-s > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 8px; padding: 6px 0; flex-wrap: wrap; }
+details.grp-s > summary::-webkit-details-marker { display: none; }
+details.grp-s > summary h2 { font-family: var(--f-display); font-size: 1rem; }
+details.grp-s > summary .cnt { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+details.grp-s > summary::after { content: "+"; margin-inline-start: auto; color: var(--muted); font-size: 1.2rem; line-height: 1; }
+details.grp-s[open] > summary::after { content: "−"; }
+details.grp-s > summary .prog { flex-basis: 100%; order: 3; }
+.ent { background: var(--page); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 8px; }
+.ent-go { display: block; width: 100%; text-align: start; border: 0; background: none; padding: 0; }
+.ent-go:hover .ent-ayah { color: var(--accent); }
+.ent-ref { display: block; font-size: .76rem; color: var(--gold); font-weight: 600; }
+.ent-ayah { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--f-quran); font-size: 1.15rem; line-height: 2.1; }
+.ent-note { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--f-read); line-height: 1.9; border-inline-start: 3px solid var(--gold); padding-inline-start: 10px; margin-top: 6px; }
+.ent-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .76rem; color: var(--muted); margin-top: 4px; }
+.ent-marks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.mk-badge { display: inline-flex; align-items: center; gap: 4px; font-size: .72rem; border: 1px solid var(--mc); border-radius: 999px; padding: 1px 8px; background: color-mix(in srgb, var(--mc) 10%, var(--page)); }
+.mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.mk-card { border: 1px solid var(--line); border-top: 3px solid var(--mc); background: var(--page); border-radius: 12px; display: flex; flex-direction: column; }
+.mk-card:hover { border-color: var(--mc); }
+.mk-open { border: 0; background: none; text-align: start; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; }
+.mk-name { font-weight: 600; }
+.mk-count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.mk-open small { grid-column: 1 / -1; color: var(--muted); font-size: .76rem; line-height: 1.6; }
+.mk-card .link-btn { align-self: flex-end; padding: 0 12px 8px; font-size: .78rem; }
+.prog { height: 5px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--mc, var(--accent)); }
+.io { margin-top: 26px; border: 1px dashed var(--line); border-radius: var(--radius); padding: 16px; font-size: .88rem; color: var(--muted); line-height: 1.8; }
+.io h2 { font-family: var(--f-display); font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
+.io-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.io details summary { cursor: pointer; color: var(--accent); }
+.io-paste { width: 100%; margin: 8px 0; font-size: 14px; display: block; }
 </style>
 
 <div id="app" lang="ar"><div class="loading">جارٍ التحميل…</div></div>
@@ -275,6 +362,7 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
   const cache = {};
   let index = null;
   const st = { filter: "all", openAll: false };
+  let cur = null; // the ayah on screen: { s, n, a }
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -299,6 +387,9 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
 
   function parseHash() {
     const h = location.hash.slice(1);
+    if (h === "notes" || h === "marks") return { view: h };
+    const mk = h.match(/^mark-([a-z0-9]+)$/);
+    if (mk) return { view: "mark", mark: mk[1] };
     const m = h.match(/^s(\d+)(?:-(a(\d+)|about|mushaf|end))?$/);
     if (!m) return { view: "home" };
     const id = +m[1];
@@ -314,6 +405,9 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
     if (!index) index = await load("data/index.json");
     const r = parseHash();
     if (r.view === "home") return renderHome();
+    if (r.view === "notes") return renderNotes();
+    if (r.view === "marks") return renderMarks();
+    if (r.view === "mark") return renderMark(r.mark);
     const s = await load(`data/s${r.id}.json`).catch(() => null);
     if (!s) { app.innerHTML = `<div class="loading">لم أجد هذه السورة. <button class="link-btn" data-go="">العودة للفهرس</button></div>`; return; }
     if (r.view === "ayah") return renderAyah(s, Math.min(Math.max(r.n, 1), s.count));
@@ -321,19 +415,23 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
   }
 
   function renderHome() {
+    cur = null;
     document.body.classList.remove("fixed");
+    const nAll = Object.keys(notesAll()), nBy = {};
+    nAll.forEach(k => { const id = k.split(":")[0]; nBy[id] = (nBy[id] || 0) + 1; });
+    const mCount = Object.keys(marksAll()).length;
     document.title = "أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا";
     const cards = index.map(s => {
       const d = done(s.id).size;
       return `<button class="s-card" data-go="s${s.id}">
         <span class="s-num">${AR(s.id)}</span>
         <span><span class="s-name">سورة ${s.name}</span><div class="s-meta">${s.place} · ${AR(s.count)} آية</div><div class="s-blurb">${s.blurb}</div></span>
-        <span class="s-prog">${d ? `تدبّرت ${AR(d)} من ${AR(s.count)}` : "ابدأ"}</span>
+        <span class="s-prog">${d ? `تدبّرت ${AR(d)} من ${AR(s.count)}` : "ابدأ"}${nBy[s.id] ? `<span class="nn">📝 ${AR(nBy[s.id])}</span>` : ""}</span>
       </button>`;
     }).join("");
     const legend = Object.entries(KINDS).map(([k, v]) => `<span><i class="dot" style="--kc:var(--k-${k})"></i>${v}</span>`).join("");
     app.innerHTML = `
-      <div class="home-tools">${themeBtn()}</div>
+      <div class="home-tools"><button class="icon-btn mine" data-go="notes">📝 خواطري${nAll.length ? `<b>${AR(nAll.length)}</b>` : ""}</button><button class="icon-btn mine" data-go="marks">🔖 علاماتي${mCount ? `<b>${AR(mCount)}</b>` : ""}</button>${themeBtn()}</div>
       <header class="home-head">
         <h1>أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا</h1>
         <div class="verse">﴿إِنَّ فِي ذَٰلِكَ لَذِكْرَىٰ لِمَن كَانَ لَهُ قَلْبٌ أَوْ أَلْقَى السَّمْعَ وَهُوَ شَهِيدٌ﴾</div>
@@ -342,20 +440,20 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
       <div class="list">${cards}</div>
       <section class="note">
         <h2>كيف تقرأ هذا الشرح</h2>
-        <div>لكل آية «المعنى ببساطة» أولًا، ثم «في واقعنا اليوم» وهو تنزيل لمعنى الآية على حياتنا المعاصرة من تأملي أنا لا من كتب التفسير، ثم أقسام «للتعمّق» وفي آخرها فائدة عملية. ولصفحة الآية ثلاث طرق عرض تختارها من أعلى الصفحة، ويُحفظ اختيارك: «صفحة» متتابعة تمرّرها وأقسامها تُفتح وتُطوى، و«لوحة» في شاشة واحدة تختار فيها القسم بالأزرار وتقلّب صفحاته، و«مربعات» تُظهر كل الأقسام معًا حول الآية وتفتح أي مربع كاملًا بالضغط عليه. ما نُسب إلى عالم منقول بالمعنى لا باللفظ، إلا ما بين علامتي تنصيص. وكل ما لم أتحقق منه بعد عليه علامة <span class="flag">تحقق</span>. هذا شرح مساعد للفهم والتدبر، وليس فتوى.</div>
+        <div>لكل آية «المعنى ببساطة» أولًا، ثم «في واقعنا اليوم» وهو تنزيل لمعنى الآية على حياتنا المعاصرة من تأملي أنا لا من كتب التفسير، ثم أقسام «للتعمّق» وفي آخرها فائدة عملية. ولصفحة الآية ثلاث طرق عرض تختارها من أعلى الصفحة، ويُحفظ اختيارك: «صفحة» متتابعة تمرّرها وأقسامها تُفتح وتُطوى، و«لوحة» في شاشة واحدة تختار فيها القسم بالأزرار وتقلّب صفحاته، و«مربعات» تُظهر كل الأقسام معًا حول الآية وتفتح أي مربع كاملًا بالضغط عليه. ما نُسب إلى عالم منقول بالمعنى لا باللفظ، إلا ما بين علامتي تنصيص. وعند كل آية زر 🔖 لتضع عليها علامة مثل «أثّرت فيّ» أو «أحفظها»، وزر 📝 لتكتب خاطرتك، وتجد ذلك كله مجموعًا في «خواطري» و«علاماتي». ولكل قسم زر «نسخ» ينسخه مع اسم السورة ورقم الآية، وإذا ظلّلت أي جملة ظهر لك «نسخ» و«أضف إلى خاطرتي». وكل ما لم أتحقق منه بعد عليه علامة <span class="flag">تحقق</span>. هذا شرح مساعد للفهم والتدبر، وليس فتوى.</div>
         <div class="legend">${legend}</div>
       </section>
       <p class="footer">نص الآيات بالرسم العثماني من موسوعة القرآن الكريم (QuranEnc).</p>`;
   }
 
   function bar(s, active, n) {
-    const d = done(s.id);
+    const d = done(s.id), nk = notesAll();
     const doneBtn = active === "ayah" ? `<button class="done-btn" data-done="${n}" aria-pressed="${d.has(n)}">${d.has(n) ? "✓ تدبّرتها" : "تدبّرتها؟"}</button>` : "";
     const chips = active === "ayah" ? `<div class="navrow">
       <button class="icon-btn nav-arrow" data-go="s${s.id}-a${n - 1}" ${n === 1 ? "disabled" : ""} aria-label="الآية السابقة">→</button>
       <div class="chips" role="navigation" aria-label="الآيات">${
-      s.ayat.map(a => `<button class="chip-n${d.has(a.n) ? " done" : ""}" data-go="s${s.id}-a${a.n}" ${a.n === n ? 'aria-current="true"' : ""} aria-label="الآية ${a.n}">${AR(a.n)}</button>`).join("")}</div>
-      ${mode === "scroll" ? "" : doneBtn}
+      s.ayat.map(a => `<button class="chip-n${d.has(a.n) ? " done" : ""}${nk[key(s.id, a.n)] ? " noted" : ""}" data-go="s${s.id}-a${a.n}" ${a.n === n ? 'aria-current="true"' : ""} aria-label="الآية ${a.n}">${AR(a.n)}</button>`).join("")}</div>
+      ${mode === "scroll" ? "" : doneBtn + actBtns(s.id, n)}
       <button class="icon-btn nav-arrow" data-go="s${s.id}-a${n + 1}" ${n === s.count ? "disabled" : ""} aria-label="الآية التالية">←</button></div>` : "";
     const tab = (v, label, h) => `<button role="tab" aria-selected="${active === v}" data-go="${h}">${label}</button>`;
     return `<div class="bar">
@@ -380,9 +478,9 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
   function sectionsHtml(secs) {
     const shown = secs.filter(x => st.filter === "all" || x.kind === st.filter);
     if (!shown.length) return `<div class="empty">لا يوجد في هذه الآية قسم من هذا النوع.</div>`;
-    return shown.map(x => `<details class="sec" ${st.openAll ? "open" : ""}>
+    return shown.map(x => `<details class="sec" data-cp ${st.openAll ? "open" : ""}>
       <summary><i class="dot" style="--kc:var(--k-${x.kind})"></i><span>${x.title}</span><span class="kind">${KINDS[x.kind] && KINDS[x.kind] !== x.title ? KINDS[x.kind] : ""}</span></summary>
-      <div class="body read">${x.html}</div></details>`).join("");
+      <div class="body read"><div class="cp-src">${x.html}</div><div class="cp-row">${cpBtn(x.title)}</div></div></details>`).join("");
   }
 
   function filtersHtml(secs) {
@@ -414,9 +512,9 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
     return tabs;
   }
 
-  const panelHtml = (id, tab) => `<section class="panel" id="${id}" style="--kc:${kc(tab.k)}">
-      <div class="panel-head"><div class="label">${tab.title}</div>${tab.tag ? `<span class="tag">${tab.tag}</span>` : ""}</div>
-      <div class="viewport"><div class="flow read">${tab.html}<span class="end"></span></div></div>
+  const panelHtml = (id, tab) => `<section class="panel" id="${id}" data-cp style="--kc:${kc(tab.k)}">
+      <div class="panel-head"><div class="label">${tab.title}</div>${tab.tag ? `<span class="tag">${tab.tag}</span>` : ""}${cpBtn(tab.title)}</div>
+      <div class="viewport"><div class="flow read cp-src">${tab.html}<span class="end"></span></div></div>
       <div class="pager"><button data-pg="-1" aria-label="الصفحة السابقة">→</button><span class="dots"></span><span class="pg"></span><button data-pg="1" aria-label="الصفحة التالية">←</button></div>
     </section>`;
 
@@ -502,14 +600,13 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
   }
   function openSheet(k) {
     const x = (app._boxes || []).find(b => b.k === k); if (!x) return;
-    const bg = document.createElement("div"); bg.className = "sheet-bg";
-    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" style="--kc:${kc(x.k)}"><div class="sheet-head"><h2>${x.title}</h2><button class="icon-btn" data-close aria-label="إغلاق">✕</button></div><div class="sheet-body read">${x.html}</div></div>`;
-    bg.addEventListener("click", e => { if (e.target === bg || e.target.closest("[data-close]")) bg.remove(); });
-    document.body.appendChild(bg); bg.querySelector("[data-close]").focus();
+    const bg = sheet(`<div class="sheet-head"><h2>${x.title}</h2><div class="sh-tools">${cpBtn(x.title)}<button class="icon-btn" data-close aria-label="إغلاق">✕</button></div></div><div class="sheet-body read cp-src">${x.html}</div>`, kc(x.k));
+    bg.querySelector("[data-close]").focus();
   }
-  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".sheet-bg").forEach(x => x.remove()); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeAllSheets(); hideSel(); } });
 
   function renderAyah(s, n) {
+    cur = { s, n, a: s.ayat[n - 1] };
     if (mode === "bento") return renderBento(s, n);
     if (mode === "scroll") return renderScroll(s, n);
     store.set("last-" + s.id, n);
@@ -520,7 +617,7 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
     const tabs = ayahTabs(a);
     const main = tabs.filter(x => !wide() || (x.k !== "simple" && x.k !== "waqi"));
     if (!main.some(x => x.k === st.tab)) st.tab = wide() ? "all" : "simple";
-    const cur = main.find(x => x.k === st.tab);
+    const curTab = main.find(x => x.k === st.tab);
     const sideTab = { k: "simple", title: "المعنى ببساطة", html: a.simple + (a.waqi ? `<h3 class="sec-t" style="--kc2:var(--k-qiraat)"><i class="dot"></i>في واقعنا اليوم <span class="tag" style="font-family:var(--f-ui);font-size:.7rem;color:var(--muted);font-weight:400">تأمل معاصر</span></h3>${a.waqi}` : "") };
     app.innerHTML = bar(s, "ayah", n) + `
       <div class="stage">
@@ -529,7 +626,7 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
         </article>
         <div class="kchips" role="tablist" aria-label="أقسام الشرح">${main.map(x =>
           `<button role="tab" data-tab="${x.k}" aria-selected="${x.k === st.tab}" style="--kc:${kc(x.k)}"><i class="dot" style="--kc:${kc(x.k)}"></i>${SHORT[x.k]}</button>`).join("")}</div>
-        ${panelHtml("main-panel", cur)}
+        ${panelHtml("main-panel", curTab)}
         ${wide() ? `<div class="side">${panelHtml("side-panel", sideTab)}</div>` : ""}
       </div>`;
     const c = app.querySelector('.chip-n[aria-current="true"]');
@@ -549,33 +646,34 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
       <article class="page">
         <p class="ayah-text">${a.text}<span class="ayah-no">${AR(n)}</span></p>
         <div class="page-tools">
-          <button class="done-btn" data-done="${n}" aria-pressed="${isDone}">${isDone ? "تدبّرتها" : "علّمها: تدبّرتها"}</button>
+          <div class="acts"><button class="done-btn" data-done="${n}" aria-pressed="${isDone}">${isDone ? "✓ تدبّرتها" : "علّمها: تدبّرتها"}</button>${actBtns(s.id, n, true)}</div>
           <div class="nav-pair">
             <button class="icon-btn" data-go="s${s.id}-a${n - 1}" ${n === 1 ? "disabled" : ""} aria-label="الآية السابقة">→ السابقة</button>
             <button class="icon-btn" data-go="s${s.id}-a${n + 1}" ${n === s.count ? "disabled" : ""} aria-label="الآية التالية">التالية ←</button>
           </div>
         </div>
       </article>
-      <section class="block simple"><div class="label">المعنى ببساطة</div><div class="read">${a.simple}</div></section>
-      ${a.waqi ? `<section class="waqi"><div class="label">في واقعنا اليوم<span class="tag">تأمل معاصر، وليس تفسيرًا منقولًا</span></div><div class="read">${a.waqi}</div></section>` : ""}
+      <section class="block simple" data-cp><div class="label lbl-row">المعنى ببساطة${cpBtn("المعنى ببساطة")}</div><div class="read cp-src">${a.simple}</div></section>
+      ${a.waqi ? `<section class="waqi" data-cp><div class="label lbl-row"><span>في واقعنا اليوم<span class="tag">تأمل معاصر، وليس تفسيرًا منقولًا</span></span>${cpBtn("في واقعنا اليوم")}</div><div class="read cp-src">${a.waqi}</div></section>` : ""}
       <section class="block">
         <div class="deep-head"><div class="label">للتعمّق</div><button class="link-btn" data-openall>${st.openAll ? "طيّ الكل" : "فتح الكل"}</button></div>
         ${filtersHtml(a.sections)}
         <div id="secs">${sectionsHtml(a.sections)}</div>
       </section>
-      ${a.faida ? `<section class="faida"><div class="label">فائدة عملية</div><div class="read">${a.faida}</div></section>` : ""}
+      ${a.faida ? `<section class="faida" data-cp><div class="label lbl-row">فائدة عملية${cpBtn("فائدة عملية")}</div><div class="read cp-src">${a.faida}</div></section>` : ""}
       <p class="footer">${n < s.count ? `التالية: الآية ${AR(n + 1)}` : "انتهت السورة. اقرأ الخلاصة والمصادر من تبويب «الخلاصة»."}</p>`;
-    const cur = app.querySelector('.chip-n[aria-current="true"]');
-    if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+    const chipNow = app.querySelector('.chip-n[aria-current="true"]');
+    if (chipNow) chipNow.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
   function renderAux(s, view) {
+    cur = null;
     document.body.classList.remove("fixed");
     document.title = `سورة ${s.name} · أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَا`;
     let body = "";
     if (view === "mushaf") {
       const bas = s.id !== 1 && s.id !== 9 ? `<div class="basmala">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>` : "";
-      body = `<div class="mushaf">${bas}<p class="mushaf-text">${s.ayat.map(a => `<span class="m-ayah" role="link" tabindex="0" data-go="s${s.id}-a${a.n}">${a.text}<span class="ayah-no">${AR(a.n)}</span></span>`).join(" ")}</p>
+      body = `<div class="mushaf">${bas}<p class="mushaf-text">${s.ayat.map(a => `<span class="m-ayah${noteOf(s.id, a.n) || marksOf(s.id, a.n).some(x => x !== "done") ? " tagged" : ""}" role="link" tabindex="0" data-go="s${s.id}-a${a.n}">${a.text}<span class="ayah-no">${AR(a.n)}</span></span>`).join(" ")}</p>
         <div class="hint">اضغط على أي آية لتفتح شرحها.</div></div>`;
     } else if (view === "about") {
       const i = s.intro;
@@ -590,6 +688,372 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
     }
     app.innerHTML = bar(s, view) + body + `<p class="footer">نص الآيات بالرسم العثماني من موسوعة القرآن الكريم.</p>`;
   }
+
+  // ===== notes (خواطر), marks (علامات), copying =====
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const MARKS = [
+    { id: "done", e: "💡", name: "تدبّرتها", d: "وقفتُ عندها وفهمتها", c: "#11695a" },
+    { id: "heart", e: "❤️", name: "أثّرت فيّ", d: "آية لمست قلبي", c: "#c0392b" },
+    { id: "hifz", e: "🧠", name: "أحفظها", d: "للحفظ والمراجعة", c: "#6a4fa3" },
+    { id: "dua", e: "🤲", name: "دعاء", d: "فيها دعاء أردّده", c: "#0f7287" },
+    { id: "self", e: "⚠️", name: "وقفة مع نفسي", d: "تحاسبني وتنبّهني", c: "#b0472f" },
+    { id: "hope", e: "🌅", name: "بشارة ورجاء", d: "آيات الأمل والرحمة", c: "#a07a1f" },
+    { id: "back", e: "🔁", name: "أرجع إليها", d: "أقرؤها مرة أخرى بعمق", c: "#2f6fa8" },
+    { id: "ask", e: "❓", name: "عندي سؤال", d: "أريد البحث فيها", c: "#94591a" },
+    { id: "share", e: "📣", name: "أشاركها", d: "أرسلها لغيري", c: "#3d7d3a" }
+  ];
+  const COLORS = ["#11695a", "#c0392b", "#6a4fa3", "#0f7287", "#b0472f", "#a07a1f", "#2f6fa8", "#3d7d3a", "#a3364f", "#5b5b5b"];
+  const cmarks = () => store.get("cmarks", []);
+  const allMarks = () => [...MARKS, ...cmarks().map(m => ({ ...m, e: "", custom: true }))];
+  const markById = id => allMarks().find(m => m.id === id);
+  const mIcon = m => m.e ? `<span class="m-e" aria-hidden="true">${m.e}</span>` : `<i class="m-dot" style="background:${m.c}" aria-hidden="true"></i>`;
+  const key = (id, n) => id + ":" + n;
+  const notesAll = () => store.get("notes", {});
+  const noteOf = (id, n) => (notesAll()[key(id, n)] || {}).t || "";
+  function setNote(id, n, t) {
+    const all = notesAll(), k = key(id, n);
+    if (t.trim()) all[k] = { t, u: Date.now() }; else delete all[k];
+    store.set("notes", all);
+  }
+  const marksAll = () => store.get("marks", {});
+  function marksOf(id, n) {
+    const m = (marksAll()[key(id, n)] || []).filter(x => markById(x));
+    return done(id).has(n) ? ["done", ...m] : m;
+  }
+  function toggleMark(id, n, mid) {
+    if (mid === "done") return toggleDone(id, n);
+    const all = marksAll(), k = key(id, n), s = new Set(all[k] || []);
+    s.has(mid) ? s.delete(mid) : s.add(mid);
+    if (s.size) all[k] = [...s]; else delete all[k];
+    store.set("marks", all);
+  }
+  // every [surah, ayah] that carries a mark, in mushaf order
+  function marked(mid) {
+    const out = [];
+    if (mid === "done") index.forEach(s => done(s.id).forEach(n => out.push([s.id, n])));
+    else Object.entries(marksAll()).forEach(([k, v]) => { if (v.includes(mid)) out.push(k.split(":").map(Number)); });
+    return out.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  }
+  function deleteMark(mid) {
+    store.set("cmarks", cmarks().filter(m => m.id !== mid));
+    const all = marksAll();
+    Object.keys(all).forEach(k => { all[k] = all[k].filter(x => x !== mid); if (!all[k].length) delete all[k]; });
+    store.set("marks", all);
+  }
+
+  function actBtns(id, n, full) {
+    const ms = marksOf(id, n).filter(x => x !== "done").map(markById);
+    const icons = ms.length ? ms.slice(0, 2).map(mIcon).join("") + (ms.length > 2 ? `<small>+${AR(ms.length - 2)}</small>` : "") : `<span aria-hidden="true">🔖</span>`;
+    const has = !!noteOf(id, n);
+    return `<button class="act-btn${ms.length ? " on" : ""}" data-marks aria-label="العلامات" title="العلامات">${icons}${full ? "<span>علامات</span>" : ""}</button>` +
+      `<button class="act-btn${has ? " on" : ""}" data-note aria-label="${has ? "خاطرتي" : "اكتب خاطرة"}" title="${has ? "خاطرتي" : "اكتب خاطرة"}"><span aria-hidden="true">📝</span>${full ? `<span>${has ? "خاطرتي" : "خاطرة"}</span>` : ""}</button>`;
+  }
+
+  const CP_ICON = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>`;
+  const cpBtn = t => `<button class="cp-btn" data-copy="${esc(t)}" aria-label="نسخ: ${esc(t)}" title="نسخ القسم كاملًا">${CP_ICON}نسخ</button>`;
+  const refOf = () => cur ? `سورة ${cur.s.name}، الآية ${cur.n}` : "";
+
+  function toast(t) {
+    let el = document.getElementById("toast");
+    if (!el) { el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = t; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+  async function copyText(t, msg) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch {}
+    if (!ok) {
+      const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+    toast(ok ? (msg || "تم النسخ") : "تعذّر النسخ هنا، ظلّل النص وانسخه يدويًا");
+  }
+  function copySection(btn) {
+    const box = btn.closest("[data-cp]"), src = box && box.querySelector(".cp-src");
+    if (!src) return;
+    const body = src.innerText.replace(/\n{3,}/g, "\n\n").trim();
+    const head = cur ? `${btn.dataset.copy} | ${refOf()}\n﴿${cur.a.text}﴾\n\n` : `${btn.dataset.copy}\n\n`;
+    copyText(head + body);
+  }
+
+  function sheet(html, color, onClose) {
+    const bg = document.createElement("div"); bg.className = "sheet-bg";
+    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" data-cp style="--kc:${color}">${html}</div>`;
+    bg._onClose = onClose;
+    bg.addEventListener("click", e => { if (e.target === bg || e.target.closest("[data-close]")) closeSheet(bg); });
+    document.body.appendChild(bg);
+    return bg;
+  }
+  function closeSheet(bg) { if (!bg.isConnected) return; bg.remove(); hideSel(); if (bg._onClose) bg._onClose(); }
+  const closeAllSheets = () => document.querySelectorAll(".sheet-bg").forEach(closeSheet);
+  const sheetHead = title => `<div class="sheet-head"><h2>${title}</h2><button class="icon-btn" data-close aria-label="إغلاق">✕</button></div>`;
+  const afterSheet = changed => { if (parseHash().view !== "ayah") cur = null; if (changed) render(); };
+
+  function openNote(append) {
+    if (!cur) return;
+    const { s, n, a } = cur, before = noteOf(s.id, n);
+    let changed = false;
+    const bg = sheet(sheetHead(`📝 خاطرتي · سورة ${esc(s.name)}، الآية ${AR(n)}`) + `<div class="sheet-body">
+      <p class="note-ayah">﴿${a.text}﴾</p>
+      <textarea class="note-ta" rows="7" aria-label="خاطرتك" placeholder="اكتب ما خطر لك عند هذه الآية: معنى لمسك، سؤال، دعاء، موقف تذكّرته…"></textarea>
+      <div class="note-foot"><span class="saved">تُحفظ تلقائيًا على هذا الجهاز</span><span class="sp"></span><button class="link-btn" data-go="notes">كل خواطري</button><button class="link-btn danger" data-note-del ${before ? "" : "hidden"}>حذف الخاطرة</button></div></div>`,
+      "var(--gold)", () => afterSheet(changed));
+    const ta = bg.querySelector("textarea"), del = bg.querySelector("[data-note-del]"), saved = bg.querySelector(".saved");
+    ta.value = before + (append ? (before && !before.endsWith("\n") ? "\n" : "") + append : "");
+    const save = () => { setNote(s.id, n, ta.value); changed = true; saved.textContent = ta.value.trim() ? "حُفظت ✓" : "الخاطرة فارغة"; del.hidden = !ta.value.trim(); };
+    if (append) save();
+    ta.addEventListener("input", save);
+    del.addEventListener("click", () => {
+      if (!del.dataset.armed) { del.dataset.armed = 1; del.textContent = "اضغط مرة أخرى للتأكيد"; return; }
+      ta.value = ""; save(); closeSheet(bg); toast("حُذفت الخاطرة");
+    });
+    if (!before || append) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    else bg.querySelector("[data-close]").focus();
+  }
+
+  function openMarks() {
+    if (!cur) return;
+    const { s, n } = cur;
+    let changed = false, color = COLORS[0];
+    const bg = sheet(sheetHead(`🔖 علامات · سورة ${esc(s.name)}، الآية ${AR(n)}`) + `<div class="sheet-body">
+      <div class="mk-list"></div>
+      <details class="mk-new"><summary>＋ أنشئ علامة خاصة بك</summary><div class="mk-form">
+        <input maxlength="30" placeholder="اسم العلامة، مثل: آيات الصبر" aria-label="اسم العلامة">
+        <div class="sw" role="group" aria-label="لون العلامة">${COLORS.map((c, i) => `<button class="swatch" data-sw="${c}" aria-pressed="${i === 0}" style="background:${c}" aria-label="اللون ${AR(i + 1)}"></button>`).join("")}</div>
+        <button class="btn" data-mk-add>إضافة</button></div></details>
+      <div class="note-foot"><span class="saved">اختر علامة أو أكثر. تُحفظ على هذا الجهاز.</span><span class="sp"></span><button class="link-btn" data-go="marks">صفحة علاماتي</button></div></div>`,
+      "var(--accent)", () => afterSheet(changed));
+    const list = bg.querySelector(".mk-list"), inp = bg.querySelector(".mk-form input");
+    const draw = () => {
+      const on = new Set(marksOf(s.id, n));
+      list.innerHTML = allMarks().map(m => `<button class="mk${on.has(m.id) ? " on" : ""}" data-mk="${esc(m.id)}" aria-pressed="${on.has(m.id)}" style="--mc:${m.c}">${mIcon(m)}<span>${esc(m.name)}</span>${m.d ? `<small>${m.d}</small>` : ""}</button>`).join("");
+    };
+    draw();
+    list.addEventListener("click", e => { const b = e.target.closest("[data-mk]"); if (!b) return; toggleMark(s.id, n, b.dataset.mk); changed = true; draw(); list.querySelector(`[data-mk="${b.dataset.mk}"]`).focus(); });
+    bg.querySelector(".sw").addEventListener("click", e => { const b = e.target.closest("[data-sw]"); if (!b) return; color = b.dataset.sw; bg.querySelectorAll("[data-sw]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+    const add = () => {
+      const name = inp.value.trim(); if (!name) { inp.focus(); return; }
+      const m = { id: "c" + Date.now().toString(36), name, c: color };
+      store.set("cmarks", [...cmarks(), m]); toggleMark(s.id, n, m.id); changed = true;
+      inp.value = ""; draw(); toast("أُضيفت العلامة ووُضعت على هذه الآية");
+    };
+    bg.querySelector("[data-mk-add]").addEventListener("click", add);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") add(); });
+    bg.querySelector("[data-close]").focus();
+  }
+
+  // ---- text selection toolbar: copy / add to my note ----
+  const selTb = document.createElement("div");
+  selTb.className = "sel-tb"; selTb.hidden = true;
+  selTb.innerHTML = `<button data-sel="copy">نسخ</button><button data-sel="note">📝 أضف إلى خاطرتي</button>`;
+  document.body.appendChild(selTb);
+  selTb.addEventListener("pointerdown", e => e.preventDefault());
+  selTb.addEventListener("mousedown", e => e.preventDefault());
+  function curSel() {
+    const s = getSelection();
+    if (!s || s.isCollapsed || !s.rangeCount) return null;
+    const t = s.toString().trim(); if (!t) return null;
+    const r = s.getRangeAt(0), node = r.commonAncestorContainer, el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el || el.closest("textarea,input,.sel-tb") || !el.closest("#app,.sheet-body")) return null;
+    return { t, r };
+  }
+  function hideSel() { selTb.hidden = true; }
+  function placeSel() {
+    const c = curSel(); if (!c) return hideSel();
+    selTb.querySelector('[data-sel="note"]').hidden = !cur;
+    selTb.hidden = false;
+    const rc = c.r.getBoundingClientRect(), w = selTb.offsetWidth, h = selTb.offsetHeight;
+    let top = rc.bottom + 12;
+    if (top + h > innerHeight - 8) top = Math.max(8, rc.top - h - 12);
+    const left = Math.min(Math.max(8, rc.left + rc.width / 2 - w / 2), innerWidth - w - 8);
+    selTb.style.top = top + "px"; selTb.style.left = left + "px";
+  }
+  let selT;
+  document.addEventListener("selectionchange", () => { clearTimeout(selT); selT = setTimeout(placeSel, 220); });
+  window.addEventListener("scroll", () => { if (!selTb.hidden) placeSel(); }, true);
+  selTb.addEventListener("click", e => {
+    const b = e.target.closest("[data-sel]"); if (!b) return;
+    const c = curSel(); if (!c) return hideSel();
+    if (b.dataset.sel === "copy") copyText(c.t + (cur ? `\n— ${refOf()}` : ""));
+    else if (cur) { const t = c.t; closeAllSheets(); openNote(`«${t}»\n`); }
+    getSelection().removeAllRanges(); hideSel();
+  });
+
+  // ---- export / import ----
+  let dlP = null;
+  const downloadsNS = () => dlP || (dlP = (window.claude && typeof window.claude.use === "function") ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null));
+  downloadsNS();
+  function exportData() {
+    const d = {};
+    index.forEach(s => { const x = [...done(s.id)]; if (x.length) d[s.id] = x; });
+    return { app: "tadabbur", v: 1, at: new Date().toISOString(), notes: notesAll(), marks: marksAll(), cmarks: cmarks(), done: d };
+  }
+  async function doExport() {
+    const txt = JSON.stringify(exportData(), null, 1), name = `khawatir-${new Date().toISOString().slice(0, 10)}.json`;
+    const dl = await downloadsNS();
+    if (dl) {
+      try { await dl.save({ filename: name, data: txt }); toast("تم حفظ الملف"); }
+      catch (e) { if (!e || e.code !== "declined") toast("تعذّر حفظ الملف هنا. استخدم «نسخ البيانات»."); }
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+  function importData(o) {
+    if (!o || typeof o !== "object" || o.app !== "tadabbur") throw new Error("bad");
+    let nn = 0, nm = 0;
+    const notes = notesAll();
+    Object.entries(o.notes || {}).forEach(([k, v]) => {
+      if (!/^\d+:\d+$/.test(k) || !v || typeof v.t !== "string" || !v.t.trim()) return;
+      const mine = notes[k], u = +v.u || Date.now();
+      if (!mine) { notes[k] = { t: v.t, u }; nn++; }
+      else if (mine.t !== v.t && u > mine.u) { notes[k] = { t: v.t, u }; nn++; }
+    });
+    store.set("notes", notes);
+    const cm = cmarks();
+    (Array.isArray(o.cmarks) ? o.cmarks : []).forEach(m => {
+      if (m && /^c[a-z0-9]+$/.test(m.id) && typeof m.name === "string" && /^#[0-9a-f]{6}$/i.test(m.c) && !cm.some(x => x.id === m.id)) cm.push({ id: m.id, name: m.name.slice(0, 40), c: m.c });
+    });
+    store.set("cmarks", cm);
+    const marks = marksAll(), valid = new Set(allMarks().map(m => m.id));
+    Object.entries(o.marks || {}).forEach(([k, v]) => {
+      if (!/^\d+:\d+$/.test(k) || !Array.isArray(v)) return;
+      const s = new Set(marks[k] || []);
+      v.forEach(x => { if (x !== "done" && valid.has(x) && !s.has(x)) { s.add(x); nm++; } });
+      if (s.size) marks[k] = [...s];
+    });
+    store.set("marks", marks);
+    Object.entries(o.done || {}).forEach(([id, arr]) => {
+      if (!/^\d+$/.test(id) || !Array.isArray(arr)) return;
+      const s = done(+id);
+      arr.forEach(n => { if (Number.isInteger(n) && n > 0 && !s.has(n)) { s.add(n); nm++; } });
+      store.set("done-" + id, [...s]);
+    });
+    toast(`تم الاستيراد. خواطر جديدة: ${AR(nn)}، علامات جديدة: ${AR(nm)}`);
+    render();
+  }
+  const ioHtml = () => `<section class="io"><h2>نقل خواطرك وعلاماتك</h2>
+    <div>تُحفظ خواطرك وعلاماتك في هذا المتصفح وعلى هذا الجهاز فقط. لتحتفظ بنسخة أو تنقلها إلى جهاز آخر: صدّرها في ملف، ثم استورده هناك. الاستيراد يضيف إلى ما عندك ولا يحذف شيئًا.</div>
+    <div class="io-btns"><button class="btn" data-export>⬇ تصدير ملف</button><button class="btn ghost" data-export-copy>نسخ البيانات</button><label class="btn ghost">⬆ استيراد ملف<input type="file" accept=".json,application/json" data-import hidden></label></div>
+    <details><summary>أو الصق هنا البيانات التي نسختها</summary><textarea class="io-paste" rows="4" aria-label="البيانات المنسوخة"></textarea><button class="btn" data-import-paste>استيراد</button></details></section>`;
+
+  // ---- pages: خواطري / علاماتي / one mark ----
+  const norm = t => String(t).replace(/[ً-ٰٟۖ-ۭـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
+  const plural = (n, [one, two, few, many]) => n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${AR(n)} ${few}` : `${AR(n)} ${many}`;
+  const P_AYAH = ["آية واحدة", "آيتان", "آيات", "آية"], P_NOTE = ["خاطرة واحدة", "خاطرتان", "خواطر", "خاطرة"], P_SURAH = ["سورة واحدة", "سورتان", "سور", "سورة"];
+  const fmtDate = u => { try { return new Date(u).toLocaleDateString("ar", { day: "numeric", month: "long", year: "numeric" }); } catch { return ""; } };
+  function pageHead(title, sub, active) {
+    return `<div class="bar"><div class="bar-row">
+        <button class="icon-btn" data-go="" aria-label="الفهرس">الفهرس</button>
+        <div class="bar-title"><h1>${title}</h1><div class="sub">${sub}</div></div>${themeBtn()}</div>
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="${active === "notes"}" data-go="notes">📝 خواطري</button><button role="tab" aria-selected="${active === "marks"}" data-go="marks">🔖 علاماتي</button></div></div>`;
+  }
+  function pageStart(title) { cur = null; document.body.classList.remove("fixed"); document.title = `${title} · أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ`; }
+  function entryHtml(sd, n, extra) {
+    const a = sd.ayat[n - 1]; if (!a) return "";
+    const ms = marksOf(sd.id, n).map(markById).filter(Boolean);
+    return `<article class="ent"><button class="ent-go" data-go="s${sd.id}-a${n}"><span class="ent-ref">سورة ${sd.name} · الآية ${AR(n)}</span><span class="ent-ayah">${a.text}</span></button>${
+      ms.length ? `<div class="ent-marks">${ms.map(m => `<span class="mk-badge" style="--mc:${m.c}">${mIcon(m)}${esc(m.name)}</span>`).join("")}</div>` : ""}${extra || ""}</article>`;
+  }
+
+  async function renderNotes() {
+    pageStart("خواطري");
+    const all = notesAll(), keys = Object.keys(all);
+    app.innerHTML = pageHead("خواطري", keys.length ? plural(keys.length, P_NOTE) : "لا خواطر بعد", "notes") +
+      (keys.length ? `<div class="pg-tools"><input type="search" class="search" placeholder="ابحث في خواطرك أو باسم السورة…" aria-label="بحث في الخواطر"></div>` : "") +
+      `<div id="plist">${keys.length ? `<div class="loading">جارٍ التحميل…</div>` : `<p class="pg-hint">لم تكتب خواطر بعد. افتح أي آية واضغط 📝 لتكتب ما خطر لك عندها، أو ظلّل جملة من الشرح واختر «أضف إلى خاطرتي».</p>`}</div>` + ioHtml();
+    if (!keys.length) return;
+    const ids = [...new Set(keys.map(k => +k.split(":")[0]))].sort((p, q) => p - q), data = {};
+    await Promise.all(ids.map(id => load(`data/s${id}.json`).then(d => { data[id] = d; }).catch(() => {})));
+    if (parseHash().view !== "notes") return;
+    const plist = document.getElementById("plist"), search = app.querySelector(".search");
+    const draw = q => {
+      q = norm(q.trim());
+      const html = ids.filter(id => data[id]).map(id => {
+        const sd = data[id];
+        const ns = keys.map(k => k.split(":").map(Number)).filter(([a]) => a === id).map(([, n]) => n).sort((p, q2) => p - q2)
+          .filter(n => !q || norm(all[key(id, n)].t).includes(q) || norm(sd.name).includes(q) || norm((sd.ayat[n - 1] || {}).text || "").includes(q));
+        if (!ns.length) return "";
+        return `<details class="grp-s" open><summary><h2>سورة ${sd.name}</h2><span class="cnt">${plural(ns.length, P_NOTE)}</span></summary>${ns.map(n => entryHtml(sd, n,
+          `<div class="ent-note">${esc(all[key(id, n)].t)}</div><div class="ent-foot"><time>${fmtDate(all[key(id, n)].u)}</time><span><button class="link-btn" data-copy-note="${id}:${n}">نسخ</button><button class="link-btn" data-edit-note="${id}:${n}">تعديل</button></span></div>`)).join("")}</details>`;
+      }).join("");
+      plist.innerHTML = html || `<p class="pg-hint">لا توجد خاطرة تطابق بحثك.</p>`;
+    };
+    draw("");
+    search.addEventListener("input", () => draw(search.value));
+    plist.addEventListener("click", e => {
+      const b = e.target.closest("[data-edit-note],[data-copy-note]"); if (!b) return;
+      const [id, n] = (b.dataset.editNote || b.dataset.copyNote).split(":").map(Number), sd = data[id];
+      if (b.dataset.copyNote) return copyText(`${all[key(id, n)].t}\n\n— سورة ${sd.name}، الآية ${n}\n﴿${sd.ayat[n - 1].text}﴾`);
+      cur = { s: sd, n, a: sd.ayat[n - 1] }; openNote();
+    });
+  }
+
+  function renderMarks() {
+    pageStart("علاماتي");
+    const ms = allMarks();
+    const cards = ms.map(m => {
+      const c = marked(m.id).length;
+      return `<div class="mk-card" style="--mc:${m.c}"><button class="mk-open" data-go="mark-${m.id}">${mIcon(m)}<span class="mk-name">${esc(m.name)}</span><span class="mk-count">${c ? plural(c, P_AYAH) : "لا آيات بعد"}</span>${m.d ? `<small>${m.d}</small>` : ""}</button>${
+        m.custom ? `<button class="link-btn danger" data-del-mark="${m.id}">حذف العلامة</button>` : ""}</div>`;
+    }).join("");
+    app.innerHTML = pageHead("علاماتي", "اجمع الآيات بعلامات تختارها", "marks") +
+      `<p class="pg-hint">اضغط 🔖 عند أي آية لتضع عليها علامة أو أكثر، ثم افتح العلامة هنا لترى آياتها مجموعة حسب السور. ويمكنك إنشاء علامات خاصة بك من نافذة العلامات نفسها.</p>
+      <div class="mk-grid">${cards}</div>` + ioHtml();
+  }
+
+  async function renderMark(mid) {
+    const m = markById(mid);
+    if (!m) return go("marks");
+    pageStart(m.name);
+    const list = marked(mid), by = new Map();
+    list.forEach(([id, n]) => { if (!by.has(id)) by.set(id, []); by.get(id).push(n); });
+    const meta = id => index.find(s => s.id === id) || { name: "", count: 1 };
+    const openAll = list.length <= 60;
+    const groups = [...by].map(([id, ns]) => {
+      const sm = meta(id), pct = Math.round(ns.length / sm.count * 100);
+      return `<details class="grp-s" data-sid="${id}" ${openAll ? "open" : ""}><summary><h2>سورة ${sm.name}</h2><span class="cnt">${AR(ns.length)} من ${AR(sm.count)} آية</span><span class="prog" style="--mc:${m.c}"><i style="width:${pct}%"></i></span></summary><div class="grp-body"></div></details>`;
+    }).join("");
+    app.innerHTML = pageHead(`${m.e ? m.e + " " : ""}${esc(m.name)}`, list.length ? `${plural(list.length, P_AYAH)} في ${plural(by.size, P_SURAH)}` : "لا آيات بعد", "marks") +
+      (m.d ? `<p class="pg-hint">${m.d}</p>` : "") +
+      (list.length ? groups : `<p class="pg-hint">لا توجد آيات بهذه العلامة بعد. افتح أي آية واضغط 🔖 واختر «${esc(m.name)}».</p>`) +
+      `<p class="footer"><button class="link-btn" data-go="marks">كل العلامات</button></p>`;
+    const fill = async det => {
+      const body = det.querySelector(".grp-body"); if (body.dataset.done) return; body.dataset.done = 1;
+      body.innerHTML = `<div class="empty">جارٍ التحميل…</div>`;
+      const id = +det.dataset.sid, sd = await load(`data/s${id}.json`).catch(() => null);
+      body.innerHTML = sd ? by.get(id).map(n => entryHtml(sd, n)).join("") : `<div class="empty">تعذّر التحميل.</div>`;
+    };
+    app.querySelectorAll("details.grp-s").forEach(det => { if (det.open) fill(det); det.addEventListener("toggle", () => { if (det.open) fill(det); }); });
+  }
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.copy !== undefined) return copySection(t);
+    if (t.hasAttribute("data-marks")) return openMarks();
+    if (t.hasAttribute("data-note")) return openNote();
+    if (t.hasAttribute("data-export")) return doExport();
+    if (t.hasAttribute("data-export-copy")) return copyText(JSON.stringify(exportData()), "نُسخت البيانات. الصقها في الجهاز الآخر من صفحة «خواطري».");
+    if (t.hasAttribute("data-import-paste")) {
+      try { importData(JSON.parse(t.parentElement.querySelector("textarea").value)); } catch { toast("البيانات غير صالحة"); }
+      return;
+    }
+    if (t.dataset.delMark) {
+      if (!t.dataset.armed) { t.dataset.armed = 1; t.textContent = "اضغط مرة أخرى للتأكيد"; return; }
+      deleteMark(t.dataset.delMark); toast("حُذفت العلامة"); render(); return;
+    }
+    if (t.dataset.go !== undefined && t.closest(".sheet-bg")) { closeAllSheets(); go(t.dataset.go); window.scrollTo({ top: 0 }); }
+  });
+  document.addEventListener("change", e => {
+    if (!e.target.matches || !e.target.matches("[data-import]")) return;
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(x => importData(JSON.parse(x))).catch(() => toast("تعذّر قراءة الملف"));
+    e.target.value = "";
+  });
 
   app.addEventListener("click", e => {
     const t = e.target.closest("button, .m-ayah");
@@ -621,6 +1085,7 @@ body.fixed .nav-arrow { height: 28px; min-width: 30px; padding: 0 6px; }
   app.addEventListener("touchstart", e => { const p = e.touches[0]; sx = p.clientX; sy = p.clientY; }, { passive: true });
   app.addEventListener("touchend", e => {
     if (sx == null || e.target.closest(".chips,.filters,.tbl")) return;
+    if (String(getSelection()).trim()) { sx = null; return; }
     const p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; sx = null;
     if (Math.abs(dx) < 60 || Math.abs(dy) > 60) return;
     const r = parseHash(); if (r.view !== "ayah") return;
